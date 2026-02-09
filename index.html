@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Taiko Radar - Dark Mode</title>
+    <link rel="stylesheet" href="./static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./static/script.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Song List -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Song List</h2>
+                <div class="sort-controls">
+                    <label for="sort-select">Sort by:</label>
+                    <select id="sort-select">
+                        <option value="total_strength">Total Strength</option>
+                        <option value="title">Title</option>
+                        <option value="total_notes">Total Notes</option>
+                        <option value="notes">NOTES (Avg Density)</option>
+                        <option value="peak">PEAK (Max Density)</option>
+                        <option value="technics">TECHNICS</option>
+                        <option value="bpm">BPM (Tempo)</option>
+                        <option value="hs">HS (Scroll Speed)</option>
+                        <option value="chord">CHORD (Complex)</option>
+                    </select>
+                </div>
+                <input type="text" id="search-input" placeholder="Search songs..." class="search-bar">
+            </div>
+            <div class="song-list" id="song-list-container">
+                <!-- Song items injected here -->
+            </div>
+        </aside>
+
+        <!-- Main Content: Radar Chart & Details -->
+        <main class="main-content">
+            <div class="chart-container">
+                <canvas id="radar-chart"></canvas>
+            </div>
+
+            <div class="details-panel" id="song-details">
+                <div class="empty-state">Select a song to view details</div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
